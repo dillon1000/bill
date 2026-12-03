@@ -156,6 +156,8 @@ public actor FrontDesk {
     func answer(channel: String, place: Place, requesterId: String, name: String) async {
         do {
             _ = try await reply(channel: channel, place: place, requesterId: requesterId, name: name, limited: true)
+        } catch is CancellationError {
+            // A newer message from the same person took over; that answer is the one that counts.
         } catch {
             logger.error("Bill couldn't answer in \(channel): \(error)")
         }
